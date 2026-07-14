@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ronghua Antiques - หรงหัว ของเก่าโบราณและวัตถุทางประวัติศาสตร์จีน</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display for Eng headers & Noto Serif Thai for Thai text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dynasty-dark': '#161616',
+                        'dynasty-panel': '#212121',
+                        'dynasty-panel-light': '#2d2d2d',
+                        'dynasty-gold': '#D4AF37',
+                        'dynasty-gold-dim': '#AA8417',
+                        'dynasty-red': '#8B1E22',
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif Thai"', '"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif Thai', 'Playfair Display', serif;
+            background-color: #161616;
+        }
+        /* Custom Scrollbar to match dark premium theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #161616;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+        /* Zoom effect container */
+        .img-zoom-container {
+            overflow: hidden;
+        }
+        .img-zoom-container img {
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .img-zoom-container:hover img {
+            transform: scale(1.06);
+        }
+    </style>
+</head>
+<body class="text-gray-300 antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-500 bg-[#161616]/90 backdrop-blur-md border-b border-white/5 shadow-2xl" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#home" class="flex items-center gap-3">
+                        <div class="w-10 h-10 border border-dynasty-gold/40 flex items-center justify-center rounded-sm bg-dynasty-dark">
+                            <i data-lucide="landmark" class="h-5 w-5 text-dynasty-gold"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-xl font-bold text-white tracking-widest font-serif leading-none">RONGHUA</span>
+                            <span class="text-[10px] text-dynasty-gold tracking-[0.25em] font-light mt-0.5">ANTIQUES & CO</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu (Thin, Gold-tinted elegant typography like in reference image) -->
+                <div class="hidden md:flex space-x-10 items-center font-sans text-xs tracking-widest uppercase text-gray-400">
+                    <a href="#home" class="hover:text-dynasty-gold transition-colors duration-300">Home</a>
+                    <a href="#about" class="hover:text-dynasty-gold transition-colors duration-300">About</a>
+                    <a href="#collections" class="hover:text-dynasty-gold transition-colors duration-300">Collections</a>
+                    <a href="#exhibitions" class="hover:text-dynasty-gold transition-colors duration-300">Exhibitions</a>
+                    <a href="#knowledge" class="hover:text-dynasty-gold transition-colors duration-300">Knowledge</a>
+                    <a href="#services" class="hover:text-dynasty-gold transition-colors duration-300">Services</a>
+                    <a href="#contact" class="px-5 py-2 border border-dynasty-gold/30 text-dynasty-gold hover:border-dynasty-gold hover:bg-dynasty-gold/5 transition-all duration-300 rounded-sm">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center gap-4">
+                    <button class="text-gray-400 hover:text-dynasty-gold"><i data-lucide="search" class="w-5 h-5"></i></button>
+                    <button id="mobile-menu-btn" class="text-dynasty-gold focus:outline-none">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dynasty-dark/95 border-b border-white/5">
+            <div class="px-6 pt-4 pb-6 space-y-3 font-sans text-xs uppercase tracking-widest text-center">
+                <a href="#home" class="block py-2 text-gray-300 hover:text-dynasty-gold">Home</a>
+                <a href="#about" class="block py-2 text-gray-300 hover:text-dynasty-gold">About</a>
+                <a href="#collections" class="block py-2 text-gray-300 hover:text-dynasty-gold">Collections</a>
+                <a href="#exhibitions" class="block py-2 text-gray-300 hover:text-dynasty-gold">Exhibitions</a>
+                <a href="#knowledge" class="block py-2 text-gray-300 hover:text-dynasty-gold">Knowledge</a>
+                <a href="#services" class="block py-2 text-gray-300 hover:text-dynasty-gold">Services</a>
+                <a href="#contact" class="block py-2 text-dynasty-gold font-semibold border border-dynasty-gold/20 rounded-sm mt-4">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner Section (Perfect match to the epic temple top block in image_7b7386.jpg) -->
+    <section id="home" class="relative min-h-[85vh] flex items-center justify-center pt-20">
+        <!-- Cinematic dark Chinese palace image -->
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1547989453-11e67ffb3885?auto=format&fit=crop&w=2000&q=80" 
+                 alt="Ancient Chinese Palace" 
+                 class="w-full h-full object-cover opacity-60 filter contrast-[1.1] brightness-[0.7]"
+                 onerror="handleImageError(this, 'วิหารโบราณยุคราชวงศ์')">
+            <div class="absolute inset-0 bg-gradient-to-t from-dynasty-dark via-transparent to-dynasty-dark/80"></div>
+            <div class="absolute inset-0 bg-black/10"></div>
+        </div>
+        
+        <!-- Text overlay elements -->
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto mt-12">
+            <span class="text-dynasty-gold font-serif text-sm tracking-[0.4em] uppercase mb-4 block">榮華古玩 · Ronghua Treasures</span>
+            <h1 class="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-6 tracking-wide font-serif leading-tight">
+                สืบสานความรุ่งเรืองแห่งราชสำนักจีน
+            </h1>
+            <p class="text-gray-400 text-sm md:text-base max-w-2xl mx-auto font-light leading-relaxed mb-8">
+                ประจักษ์พยานแห่งอารยธรรมและประวัติศาสตร์นับร้อยปี คัดสรรของสะสมโบราณที่มีคุณค่าทางประวัติศาสตร์และงานช่างฝีมือหลวงเพื่อส่งต่อสู่ทายาทรุ่นต่อไป
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#collections" class="px-8 py-3 bg-dynasty-gold text-dynasty-dark font-semibold text-xs uppercase tracking-widest hover:bg-yellow-400 transition-all duration-300 rounded-sm">
+                    สำรวจหมวดหมู่โบราณวัตถุ
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Gallery Section (Matches "About 1" in reference image_7b7386.jpg) -->
+    <section id="about" class="py-20 bg-dynasty-dark border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            
+            <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-6">
+                <div>
+                    <span class="text-dynasty-gold text-xs tracking-widest font-sans uppercase">About 1</span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white font-serif mt-1">คอลเลกชันเครื่องเคลือบและพอร์ซเลนชั้นเยี่ยม</h2>
+                </div>
+                <p class="text-gray-400 text-xs md:text-sm max-w-md font-light mt-4 md:mt-0 leading-relaxed">
+                    รวบรวมชิ้นงานประติมากรรมเซรามิกจากยุคทองของประวัติศาสตร์ โดยเฉพาะผลงานเด่นจากเตาหลวงแห่งหนานจิงและจิ่งเต๋อเจิ้น
+                </p>
+            </div>
+
+            <!-- Beautiful precise 3-image grid layout from the reference image -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+                <!-- Col 1: Small Celadon green pieces on rustic table -->
+                <div class="md:col-span-3 flex flex-col bg-dynasty-panel rounded-sm overflow-hidden border border-white/5">
+                    <div class="img-zoom-container h-80 w-full relative">
+                        <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=800&q=80" 
+                             alt="Celadon Celadons" 
+                             class="w-full h-full object-cover"
+                             onerror="handleImageError(this, 'เครื่องเซลาดอนโบราณ')">
+                        <div class="absolute inset-0 bg-black/10"></div>
+                    </div>
+                    <div class="p-5 flex-grow">
+                        <h3 class="text-sm font-bold text-white font-serif mb-2">กลุ่มเครื่องถ้วยชามเซลาดอน</h3>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed">
+                            ภาชนะสีเขียวมะกอกเคลือบผิวสวยงามดั่งหยก สะท้อนศิลปะความงามแบบเรียบง่ายและลึกซึ้งตามวิถีเซน
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Col 2: Elegant Blue and White Porcelain Dragon Vase on wood stand -->
+                <div class="md:col-span-3 flex flex-col bg-dynasty-panel rounded-sm overflow-hidden border border-white/5">
+                    <div class="img-zoom-container h-80 w-full relative">
+                        <img src="https://images.unsplash.com/photo-1576016770956-debb63d900ef?auto=format&fit=crop&w=800&q=80" 
+                             alt="Blue and White Vase" 
+                             class="w-full h-full object-cover"
+                             onerror="handleImageError(this, 'แจกันเครื่องลายครามคราม-ขาว')">
+                        <div class="absolute inset-0 bg-black/10"></div>
+                    </div>
+                    <div class="p-5 flex-grow">
+                        <h3 class="text-sm font-bold text-white font-serif mb-2">แจกันครามราชสำนักหมิง</h3>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed">
+                            แจกันเคลือบลายครามคราม-น้ำเงินวาดลายมังกรห้าเล็บ แสดงถึงฝีมือขั้นสูงสุดของศิลปินผู้ผลิตเครื่องเคลือบในยุคนั้น
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Col 3: Wide display showcase of plate collections in glass cases -->
+                <div class="md:col-span-6 flex flex-col bg-dynasty-panel rounded-sm overflow-hidden border border-white/5">
+                    <div class="img-zoom-container h-80 w-full relative">
+                        <img src="https://images.unsplash.com/photo-1566121318599-4d4897ff2900?auto=format&fit=crop&w=1200&q=80" 
+                             alt="Museum Display plates" 
+                             class="w-full h-full object-cover"
+                             onerror="handleImageError(this, 'จานเครื่องลายครามในตู้กระจกพิพิธภัณฑ์')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5">
+                            <span class="text-dynasty-gold text-[10px] uppercase tracking-widest font-semibold">Exhibition Showcase</span>
+                            <h4 class="text-lg font-bold text-white font-serif mt-1">สมบัติล้ำค่าแห่งราชวงศ์หมิงและชิง</h4>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-grow">
+                        <h3 class="text-sm font-bold text-white font-serif mb-2">ตู้จัดแสดงจานเคลือบหลวง</h3>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed">
+                            จานเขียนสีเบญจรงค์และจานลายครามโบราณซึ่งสืบทอดมาจากพระราชวังชั้นใน จัดวางโชว์ในห้องเก็บรักษาอุณหภูมิพิเศษ เพื่อรักษาคุณค่าทางศิลปะให้ยืนยาวตราบนานเท่านาน
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Knowledge & Historical Insights Section (Matches "Knowledge" in reference image_7b7386.jpg) -->
+    <section id="knowledge" class="py-20 bg-dynasty-dark border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            
+            <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-6">
+                <div>
+                    <span class="text-dynasty-gold text-xs tracking-widest font-sans uppercase">Knowledge</span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white font-serif mt-1">องค์ความรู้และการอนุรักษ์วัตถุโบราณ</h2>
+                </div>
+                <p class="text-gray-400 text-xs md:text-sm max-w-md font-light mt-4 md:mt-0 leading-relaxed">
+                    เพราะการครอบครองโบราณวัตถุไม่ใช่เพียงเรื่องความสวยงาม แต่คือความเข้าใจในเรื่องราวประวัติศาสตร์ที่จารึกอยู่ภายในชิ้นงาน
+                </p>
+            </div>
+
+            <!-- Two unequal, gorgeous columns from image_7b7386.jpg lower layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Card 1: Jade Artifact Array (Close up jade seals and amulets) -->
+                <div class="lg:col-span-5 bg-dynasty-panel rounded-sm overflow-hidden border border-white/5">
+                    <div class="img-zoom-container h-[350px] w-full relative">
+                        <!-- High quality image of jade collection pieces -->
+                        <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80" 
+                             alt="Green nephrite jades collections" 
+                             class="w-full h-full object-cover"
+                             onerror="handleImageError(this, 'คอลเลกชันหยกโบราณและเครื่องราง')">
+                        <div class="absolute inset-0 bg-black/15"></div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-2 mb-3">
+                            <i data-lucide="gem" class="w-4 h-4 text-dynasty-gold"></i>
+                            <span class="text-dynasty-gold text-xs tracking-widest uppercase font-semibold">Imperial Jade</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white font-serif mb-4">หยกจักรพรรดิกับการสื่อสารแห่งสวรรค์</h3>
+                        <p class="text-sm text-gray-400 font-light leading-relaxed mb-6">
+                            ในราชสำนักโบราณ หยกมิใช่เป็นเพียงอัญมณีล้ำค่าธรรมดา แต่เป็นตัวแทนคุณธรรม 5 ประการและสื่อสัญญะสำหรับใช้ติดต่อกับองค์สรวงสวรรค์ แกลเลอรีของเรามีหยกแกะสลักล้ำค่าหลากหลายชิ้นงานตั้งแต่สมัยราชวงศ์ถัง ซ่ง และชิง
+                        </p>
+                        <a href="#" class="inline-flex items-center gap-2 text-xs text-white hover:text-dynasty-gold font-sans uppercase tracking-widest transition-all">
+                            อ่านบทความทั้งหมด <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Restorer clean antique wood screens (white glove details) -->
+                <div class="lg:col-span-7 bg-dynasty-panel rounded-sm overflow-hidden border border-white/5">
+                    <div class="img-zoom-container h-[350px] w-full relative">
+                        <!-- Hand with glove cleaning artifact / wooden screen context -->
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80" 
+                             alt="Restoring master hand in white glove" 
+                             class="w-full h-full object-cover filter contrast-[1.05]"
+                             onerror="handleImageError(this, 'ช่างฝีมือกำลังดูแลอนุรักษ์แผงไม้แกะสลัก')">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="absolute top-4 right-4 bg-dynasty-red text-white text-[10px] font-sans uppercase tracking-widest py-1 px-3 rounded-sm">
+                            Masterclass Insight
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-2 mb-3">
+                            <i data-lucide="wrench" class="w-4 h-4 text-dynasty-gold"></i>
+                            <span class="text-dynasty-gold text-xs tracking-widest uppercase font-semibold">Art Conservation</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white font-serif mb-4">หัตถศิลป์การดูแลและทำความสะอาดเครื่องไม้ราชสำนัก</h3>
+                        <p class="text-sm text-gray-400 font-light leading-relaxed mb-6">
+                            ไม้ฮวงฮวาหลีและไม้จื่อถาน ซึ่งใช้สร้างเฟอร์นิเจอร์หลวงโบราณ ต้องการการเอาใจใส่ดูแลและการซ่อมบูรณะอย่างประณีตอย่างสูงสุด ช่างอนุรักษ์ของแกลเลอรีใช้วัสดุและวิธีการดั้งเดิมในการรักษาผิวหน้าของไม้ให้ยังคงกลิ่นอายและความงดงามตามกาลเวลา
+                        </p>
+                        <a href="#" class="inline-flex items-center gap-2 text-xs text-white hover:text-dynasty-gold font-sans uppercase tracking-widest transition-all">
+                            ชมวิดีโอสาธิต <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Interactive Collections Filtering Showcase -->
+    <section id="collections" class="py-20 bg-dynasty-dark border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            
+            <div class="text-center mb-16">
+                <span class="text-dynasty-gold text-xs tracking-[0.3em] font-sans uppercase block mb-2">Our Collections</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white font-serif">จำแนกตามประเภทวัตถุโบราณ</h2>
+                <div class="h-0.5 w-16 bg-dynasty-gold mx-auto mt-4"></div>
+            </div>
+
+            <!-- Custom Category Buttons -->
+            <div class="flex justify-center gap-4 mb-12 flex-wrap text-xs uppercase tracking-widest font-sans">
+                <button onclick="filterCollection('all')" class="collection-tab-btn px-6 py-2.5 bg-dynasty-gold text-dynasty-dark font-semibold border border-dynasty-gold rounded-sm transition-all">ทั้งหมด</button>
+                <button onclick="filterCollection('ceramics')" class="collection-tab-btn px-6 py-2.5 bg-transparent text-gray-400 hover:text-white border border-white/10 rounded-sm transition-all">เครื่องปั้นดินเผา / พอร์ซเลน</button>
+                <button onclick="filterCollection('jade')" class="collection-tab-btn px-6 py-2.5 bg-transparent text-gray-400 hover:text-white border border-white/10 rounded-sm transition-all">หยก / มณีโบราณ</button>
+                <button onclick="filterCollection('furniture')" class="collection-tab-btn px-6 py-2.5 bg-transparent text-gray-400 hover:text-white border border-white/10 rounded-sm transition-all">เครื่องเรือน / งานแกะสลักไม้</button>
+            </div>
+
+            <!-- Dynamic grid items -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="collection-grid">
+                <!-- Item 1: Ceramics -->
+                <div class="collection-item ceramics bg-dynasty-panel rounded-sm overflow-hidden border border-white/5 transition-all duration-300">
+                    <div class="img-zoom-container h-72 relative">
+                        <img src="https://images.unsplash.com/photo-1616423640778-28d1b53229bd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Ceramics" class="w-full h-full object-cover" onerror="handleImageError(this, 'โอ่งเครื่องลายครามจีน')">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-dynasty-gold font-sans uppercase tracking-widest">ราชวงศ์ชิง (Qing Dynasty)</span>
+                        <h4 class="text-lg font-bold text-white font-serif mt-1 mb-2">โอ่งน้ำเต้าเขียนลายห้าสี</h4>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed">ผลงานเขียนสีครามระดับราชสำนัก มีลวดลายของพฤกษาและมงคลแปดประการอย่างครบถ้วนสมบูรณ์</p>
+                    </div>
+                </div>
+
+                <!-- Item 2: Jade -->
+                <div class="collection-item jade bg-dynasty-panel rounded-sm overflow-hidden border border-white/5 transition-all duration-300">
+                    <div class="img-zoom-container h-72 relative">
+                        <img src="https://images.unsplash.com/photo-1598560917505-59a3ad559071?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Jade carving" class="w-full h-full object-cover" onerror="handleImageError(this, 'เครื่องหยกประดับจักรพรรดิ')">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-dynasty-gold font-sans uppercase tracking-widest">ราชวงศ์ถัง (Tang Dynasty)</span>
+                        <h4 class="text-lg font-bold text-white font-serif mt-1 mb-2">หยกขาวแกะสลักตราแผ่นดิน</h4>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed">เนื้อมณีหยกชนิดแกะสลักอย่างวิจิตร แวววาว เนื้อโปร่งแสงละเอียดอ่อนระดับเกรดดีเยี่ยม</p>
+                    </div>
+                </div>
+
+                <!-- Item 3: Furniture -->
+                <div class="collection-item furniture bg-dynasty-panel rounded-sm overflow-hidden border border-white/5 transition-all duration-300">
+                    <div class="img-zoom-container h-72 relative">
+                        <img src="https://images.unsplash.com/photo-1538688525198-9b88f6f53126?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Furniture wood screen" class="w-full h-full object-cover" onerror="handleImageError(this, 'ตู้โบราณไม้ประดู่แดง')">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-dynasty-gold font-sans uppercase tracking-widest">ราชวงศ์หมิง (Ming Dynasty)</span>
+                        <h4 class="text-lg font-bold text-white font-serif mt-1 mb-2">ฉากกั้นไม้ฉลุแบบไร้ตะปูเหล็ก</h4>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed">ศิลปะการเข้าลิ่มไม้ชั้นเอกของช่างหลวงในตระกูลสถาปัตยกรรมไม้จื่อถานดั้งเดิม มีความแข็งแกร่งคงทน</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Exhibitions Section -->
+    <section id="exhibitions" class="py-20 bg-dynasty-dark border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <div class="text-center mb-16">
+                <span class="text-dynasty-gold text-xs tracking-[0.3em] font-sans uppercase block mb-2">Exhibitions</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white font-serif">นิทรรศการถาวรและนิทรรศการพิเศษ</h2>
+                <div class="h-0.5 w-16 bg-dynasty-gold mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- Exhibition 1 -->
+                <div class="bg-dynasty-panel rounded-sm overflow-hidden border border-white/5 group">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1572945233157-5b62b1b3699c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                             alt="Exhibition 1" 
+                             class="w-full h-full object-cover transform group-hover:scale-105 transition-all duration-500"
+                             onerror="handleImageError(this, 'ตู้จัดแสดงเครื่องเคลือบดินเผา')">
+                        <div class="absolute top-4 right-4 bg-dynasty-red text-white text-[10px] font-sans uppercase tracking-widest py-1 px-3">กำลังจัดแสดง</div>
+                    </div>
+                    <div class="p-8">
+                        <span class="text-dynasty-gold text-xs font-sans uppercase tracking-widest block mb-2">ตุลาคม - ธันวาคม 2026</span>
+                        <h3 class="text-xl font-bold text-white font-serif mb-3">จารึกอารยธรรมเครื่องปั้นเตาหลวงจิ่งเต๋อเจิ้น</h3>
+                        <p class="text-sm text-gray-400 font-light leading-relaxed mb-4">ชมผลงานวิจัยและวัตถุโบราณของจริงกว่า 40 ชิ้น เพื่อไขความลับสีครามสมบูรณ์ของเตาหลวงในสมัยจักรพรรดิเฉียนหลง</p>
+                        <a href="#contact" class="text-xs text-white hover:text-dynasty-gold font-sans uppercase tracking-widest flex items-center gap-2 transition-colors">
+                            ลงทะเบียนจองสิทธิ์เข้าชม <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Exhibition 2 -->
+                <div class="bg-dynasty-panel rounded-sm overflow-hidden border border-white/5 group">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1610992015732-2807f4333bfa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                             alt="Exhibition 2" 
+                             class="w-full h-full object-cover transform group-hover:scale-105 transition-all duration-500"
+                             onerror="handleImageError(this, 'จัดแสดงเครื่องประดับราชสำนัก')">
+                        <div class="absolute top-4 right-4 bg-gray-600 text-white text-[10px] font-sans uppercase tracking-widest py-1 px-3">นิทรรศการที่ผ่านมา</div>
+                    </div>
+                    <div class="p-8">
+                        <span class="text-dynasty-gold text-xs font-sans uppercase tracking-widest block mb-2">จัดแสดงเสร็จสิ้นแล้ว</span>
+                        <h3 class="text-xl font-bold text-white font-serif mb-3">แสงสะท้อนจากสวรรค์: หยกจักรพรรดิและเครื่องถวายตัว</h3>
+                        <p class="text-sm text-gray-400 font-light leading-relaxed mb-4">รวบรวมของสะสมหยกและหินสีล้ำค่าที่มีส่วนเกี่ยวพันในราชสำนักชั้นสูงของสองราชวงศ์สุดท้าย (หมิง-ชิง)</p>
+                        <a href="#contact" class="text-xs text-white hover:text-dynasty-gold font-sans uppercase tracking-widest flex items-center gap-2 transition-colors">
+                            ติดต่อสอบถามหนังสือภาพที่ระลึก <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-dynasty-dark border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            
+            <div class="text-center mb-16">
+                <span class="text-dynasty-gold text-xs tracking-[0.3em] font-sans uppercase block mb-2">Our Services</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white font-serif">บริการระดับเอกสิทธิ์เพื่อการสะสมระดับสูง</h2>
+                <div class="h-0.5 w-16 bg-dynasty-gold mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-dynasty-panel p-8 rounded-sm border border-white/5 hover:border-dynasty-gold/30 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-sm bg-dynasty-dark flex items-center justify-center border border-dynasty-gold/25 mb-6">
+                        <i data-lucide="award" class="w-6 h-6 text-dynasty-gold"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white font-serif mb-3">ออกเอกสารรับรองโบราณวัตถุ</h3>
+                    <p class="text-xs text-gray-400 font-light leading-relaxed">
+                        บริการตรวจสอบ ค้นคว้าประวัติศาสตร์ และการออกใบรับรองความแท้จริง ร่วมกับสถาบันศิลปะและผู้เชี่ยวชาญระดับนานาชาติ
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-dynasty-panel p-8 rounded-sm border border-white/5 hover:border-dynasty-gold/30 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-sm bg-dynasty-dark flex items-center justify-center border border-dynasty-gold/25 mb-6">
+                        <i data-lucide="activity" class="w-6 h-6 text-dynasty-gold"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white font-serif mb-3">บริการซ่อมแซมบูรณะอนุรักษ์</h3>
+                    <p class="text-xs text-gray-400 font-light leading-relaxed">
+                        ฟื้นฟูสภาพของชิ้นงานโบราณที่เสียหายผ่านเทคนิคพิเศษแบบดั้งเดิม โดยคำนึงถึงการคงอายุขัยของโครงสร้างวัตถุประวัติศาสตร์
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-dynasty-panel p-8 rounded-sm border border-white/5 hover:border-dynasty-gold/30 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-sm bg-dynasty-dark flex items-center justify-center border border-dynasty-gold/25 mb-6">
+                        <i data-lucide="globe" class="w-6 h-6 text-dynasty-gold"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white font-serif mb-3">การจัดซื้อจัดหาเฉพาะบุคคล</h3>
+                    <p class="text-xs text-gray-400 font-light leading-relaxed">
+                        อำนวยความสะดวกในการจัดหา สรรหาวัตถุโบราณที่หายากจากต่างประเทศผ่านสถาบันการประมูลชั้นนำ และส่งมอบแบบปิดเป็นความลับสูงสุด
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact & Appointment Section -->
+    <section id="contact" class="py-20 bg-dynasty-dark border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 bg-dynasty-panel rounded-sm border border-white/5 overflow-hidden">
+                <!-- Info pane -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-dynasty-panel-light to-dynasty-dark p-8 md:p-12 flex flex-col justify-between border-r border-white/5">
+                    <div>
+                        <span class="text-dynasty-gold text-xs tracking-widest font-sans uppercase">Contact Info</span>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white font-serif mt-2 mb-6">ลงทะเบียนเข้าพบคณะที่ปรึกษา</h2>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed mb-8">
+                            แกลเลอรีเปิดบริการสำหรับการเยี่ยมชมส่วนบุคคล (Private Viewing) เท่านั้น กรุณานัดหมายวันและเวลาล่วงหน้าเพื่อเตรียมต้อนรับและอำนวยความสะดวกอย่างเต็มที่
+                        </p>
+                        
+                        <div class="space-y-6 text-xs font-light text-gray-300">
+                            <div class="flex items-start gap-4">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-dynasty-gold flex-shrink-0"></i>
+                                <div>
+                                    <p class="font-semibold text-white">สถานที่พิจารณาโบราณวัตถุ</p>
+                                    <p class="mt-1 text-gray-400">อาคารเจริญกรุงแอนทีค ชั้น 1-2 เขตบางรัก กรุงเทพมหานคร</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <i data-lucide="phone" class="w-5 h-5 text-dynasty-gold flex-shrink-0"></i>
+                                <div>
+                                    <p class="font-semibold text-white">หมายเลขโทรศัพท์ติดต่อ</p>
+                                    <p class="mt-1 text-gray-400">+66 (0) 2-123-4567 | +66 (0) 89-123-4567</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <i data-lucide="clock" class="w-5 h-5 text-dynasty-gold flex-shrink-0"></i>
+                                <div>
+                                    <p class="font-semibold text-white">เวลาเปิดให้บริการ</p>
+                                    <p class="mt-1 text-gray-400">วันอังคาร - วันอาทิตย์ (10.00 น. - 18.00 น.) ปิดวันจันทร์</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form pane -->
+                <div class="lg:col-span-7 p-8 md:p-12">
+                    <h3 class="text-lg font-bold text-white font-serif mb-6 border-b border-white/5 pb-4">นัดหมายจองวันเวลาเข้าเยี่ยมชม</h3>
+                    
+                    <form id="contact-form" class="space-y-4 text-xs">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-400 mb-1.5 uppercase tracking-wider">ชื่อ - นามสกุล</label>
+                                <input type="text" required class="w-full bg-dynasty-dark/50 border border-white/10 rounded-sm py-2.5 px-4 text-white focus:outline-none focus:border-dynasty-gold transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-gray-400 mb-1.5 uppercase tracking-wider">เบอร์โทรศัพท์ติดต่อ</label>
+                                <input type="tel" required class="w-full bg-dynasty-dark/50 border border-white/10 rounded-sm py-2.5 px-4 text-white focus:outline-none focus:border-dynasty-gold transition-colors">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-400 mb-1.5 uppercase tracking-wider">บริการที่ต้องการนัดหมาย</label>
+                            <select class="w-full bg-dynasty-dark/50 border border-white/10 rounded-sm py-2.5 px-4 text-white focus:outline-none focus:border-dynasty-gold transition-colors">
+                                <option class="bg-dynasty-dark">เยี่ยมชมนิทรรศการเป็นรายบุคคล (Private Exhibition Viewing)</option>
+                                <option class="bg-dynasty-dark">ตรวจสอบและประเมินราคาสมบัติเก่า</option>
+                                <option class="bg-dynasty-dark">บูรณะซ่อมแซมและบำรุงรักษาวัสดุ</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-400 mb-1.5 uppercase tracking-wider">ข้อความ / รายละเอียดวัตถุโบราณที่ต้องการนำเสนอ</label>
+                            <textarea rows="4" class="w-full bg-dynasty-dark/50 border border-white/10 rounded-sm py-2.5 px-4 text-white focus:outline-none focus:border-dynasty-gold transition-colors" placeholder="โปรดระบุอายุ แหล่งที่มา หรือยุคสมัยของวัตถุโบราณที่ท่านต้องการให้ตรวจสอบ (หากมี)"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-dynasty-gold hover:bg-yellow-400 text-dynasty-dark font-semibold py-3 px-4 rounded-sm transition-colors uppercase tracking-widest text-xs">
+                            ส่งข้อมูลลงทะเบียนนัดหมาย
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Success Modal Dialog Popup (Bulletproof alternative to default alerts) -->
+    <div id="success-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm">
+        <div class="bg-dynasty-panel p-8 rounded-sm shadow-2xl border border-dynasty-gold/30 max-w-sm w-full mx-4 transform scale-95 opacity-0 transition-all duration-300 text-center" id="modal-content">
+            <div class="w-12 h-12 border border-dynasty-gold/35 bg-dynasty-dark rounded-full flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="check" class="w-5 h-5 text-dynasty-gold"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white font-serif mb-2">บันทึกข้อมูลนัดหมายแล้ว</h3>
+            <p class="text-xs text-gray-400 leading-relaxed mb-6">ผู้ดูแลระบบได้รับข้อมูลการนัดหมายเข้าเยี่ยมชมของท่านเรียบร้อยแล้ว และจะรีบประสานงานเจ้าหน้าที่ผู้เชี่ยวชาญเพื่อติดต่อกลับภายใน 24 ชั่วโมง</p>
+            <button id="close-modal-btn" class="w-full bg-dynasty-gold text-dynasty-dark font-semibold py-2.5 rounded-sm hover:bg-yellow-400 transition-colors uppercase tracking-widest text-[10px]">
+                ตกลง
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dynasty-dark border-t border-white/5 py-12 text-xs font-light text-gray-500">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <i data-lucide="landmark" class="w-5 h-5 text-dynasty-gold/60"></i>
+                <span class="text-gray-400 font-serif tracking-widest">Ronghua Antiques &copy; 2026. All rights reserved.</span>
+            </div>
+            <div class="flex space-x-6 text-gray-400">
+                <a href="#" class="hover:text-dynasty-gold transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                <a href="#" class="hover:text-dynasty-gold transition-colors"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                <a href="#" class="hover:text-dynasty-gold transition-colors"><i data-lucide="shield-alert" class="w-4 h-4"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Client Scripts & Interactions -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. Bulletproof Image Fallback System (Ensures NO white screens ever!)
+        function handleImageError(img, title) {
+            const parent = img.parentElement;
+            // Create a premium museum-vibe placeholder using CSS gradient and SVG borders
+            parent.innerHTML = `
+                <div class="w-full h-full min-h-[250px] bg-gradient-to-br from-dynasty-panel-light to-dynasty-dark flex flex-col items-center justify-center border border-dynasty-gold/20 text-center p-6 transition-all">
+                    <div class="w-10 h-10 border border-dynasty-gold/30 rounded-full flex items-center justify-center mb-3">
+                        <i data-lucide="image-off" class="w-5 h-5 text-dynasty-gold/65"></i>
+                    </div>
+                    <p class="text-dynasty-gold font-serif text-sm tracking-wide">${title}</p>
+                    <p class="text-[10px] text-gray-500 mt-1 uppercase tracking-widest">Ronghua Private Collection</p>
+                </div>
+            `;
+            // Reinitialize icons in newly inserted DOM elements
+            lucide.createIcons();
+        }
+
+        // 2. Mobile Menu Handling
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 3. Category Filter Logic for Collections Section
+        function filterCollection(category) {
+            const items = document.querySelectorAll('.collection-item');
+            const buttons = document.querySelectorAll('.collection-tab-btn');
+
+            // Reset active button state
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-dynasty-gold', 'text-dynasty-dark', 'font-semibold', 'border-dynasty-gold');
+                btn.classList.add('bg-transparent', 'text-gray-400', 'border-white/10');
+            });
+
+            // Set current active button style
+            event.currentTarget.classList.add('bg-dynasty-gold', 'text-dynasty-dark', 'font-semibold', 'border-dynasty-gold');
+            event.currentTarget.classList.remove('bg-transparent', 'text-gray-400', 'border-white/10');
+
+            // Toggle visibility of items
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.classList.remove('hidden');
+                    setTimeout(() => {
+                        item.classList.remove('opacity-0', 'scale-95');
+                        item.classList.add('opacity-100', 'scale-100');
+                    }, 50);
+                } else {
+                    item.classList.add('hidden');
+                    item.classList.add('opacity-0', 'scale-95');
+                }
+            });
+        }
+
+        // 4. Form Submit Custom Modal Alert Handling
+        const contactForm = document.getElementById('contact-form');
+        const successModal = document.getElementById('success-modal');
+        const modalContent = document.getElementById('modal-content');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Open Dialog
+            successModal.classList.remove('hidden');
+            successModal.classList.add('flex');
+            
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+
+            contactForm.reset();
+        });
+
+        const closeModal = () => {
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                successModal.classList.add('hidden');
+                successModal.classList.remove('flex');
+            }, 300);
+        };
+
+        closeModalBtn.addEventListener('click', closeModal);
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
